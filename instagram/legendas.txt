@@ -1,0 +1,122 @@
+# Instagram @ateliefamiliaalves – kit de Natal
+
+## Foto de perfil
+`logo-provisorio.png` (1080x1080). Para trocar depois, basta subir o logo definitivo da Duda no lugar. O arquivo `logo-provisorio.html` gera o mesmo logo, se quiser mudar texto ou cor.
+
+## Perfil
+- **Nome:** Ateliê Família Alves
+- **Link:** https://ateliedafamiliaalves.github.io/ofertadenatal/ (no lugar do linktr.ee/loopiecroche)
+- **Categoria (sugestão):** trocar "Artista" por uma categoria de artesanato/loja, se aparecer na lista
+
+## Bio (máx. 150 caracteres)
+
+**Principal (recomendada)** (126 caracteres)
+```
+🧶 Amigurumis feitos à mão pela Duda
+🎄 Coleção de Natal: pedidos até 19/12
+📍 João Pessoa e Timbaúba
+👇 Faça seu pedido pelo link
+```
+
+**Alternativa 1 – com as datas** (140 caracteres)
+```
+Bichinhos de crochê feitos à mão, com carinho 🧶
+🎄 Natal: pedidos até 19/12, entrega até 23/12
+📍 João Pessoa e Timbaúba
+✨ Biscuits em janeiro
+```
+
+**Alternativa 2 – mãe e filha** (126 caracteres)
+```
+Ateliê de mãe e filha 🤍
+🧶 Amigurumis da Duda | Biscuits da Adriana (jan)
+🎄 Pedidos de Natal até 19/12
+📍 João Pessoa e Timbaúba
+```
+
+## Posts (publicar nesta ordem, 1 → 6)
+Fotos já cortadas em 3:4 (1080x1440), sem filtro, na pasta `posts/`.
+
+### Post 1 – Abertura: a turminha toda
+Foto: `posts/post-01.jpg` (original: 20261213_181740.jpg)
+```
+Eles chegaram! 🎄✨
+Rena, boneco de neve e ursinho marrom (e o urso polar também faz parte da turma 🤍). Cada um tem cerca de 11 cm e foi feito à mão, pontinho por pontinho.
+
+Servem de enfeite para a árvore ou de presente para quem você ama.
+
+🗓️ Pedidos até 19/12, entrega até 23/12
+👉 Faça o seu pelo link da bio
+
+#amigurumi #amigurumibrasil #crochê #feitoamao #natal #presentedenatal #joaopessoa
+```
+
+### Post 2 – A rena
+Foto: `posts/post-02.jpg` (original: 20261213_181210.jpg)
+```
+Essa renazinha já se sentiu em casa no pinheiro 🦌❤️
+Com o cachecol vermelho e o narizinho bordado, ela é daquelas que a gente pendura na árvore e todo mundo pergunta onde comprou.
+
+🧶 Feita à mão, cerca de 11 cm
+🗓️ Pedidos até 19/12 pelo link da bio
+
+#amigurumi #renadenatal #enfeitedenatal #crochê #feitoamao #natal #artesanato
+```
+
+### Post 3 – O boneco de neve
+Foto: `posts/post-03.jpg` (original: 20261213_181237.jpg)
+```
+Neve em João Pessoa? Só se for assim ⛄️😄
+O boneco de neve vem de gorrinho e cachecol, pronto para enfeitar a árvore ou virar aquele presente fofo de amigo secreto.
+
+🧶 Feito à mão, cerca de 11 cm
+🗓️ Pedidos até 19/12, entrega até 23/12
+👉 Link na bio
+
+#amigurumi #bonecodeneve #enfeitedenatal #amigosecreto #crochê #feitoamao #joaopessoa
+```
+
+### Post 4 – O urso marrom
+Foto: `posts/post-04.jpg` (original: 20261213_181303.jpg)
+```
+Olha esse olharzinho 🥹🐻
+O ursinho marrom é puro aconchego: cachecol vermelho, carinha doce e aquele toque de Natal que deixa qualquer cantinho mais quentinho.
+
+🧶 Feito à mão, cerca de 11 cm
+🎁 Enfeite ou presente
+🗓️ Pedidos até 19/12 pelo link da bio
+
+#amigurumi #ursinhodecroche #presentedenatal #crochê #feitoamao #natal #artesanato
+```
+
+### Post 5 – Bastidores: feito à mão
+Foto: `posts/post-05.jpg` (original: maos-trabalhando.jpg (pasta do site))
+```
+Por trás de cada bichinho tem horas de agulha, linha e muito carinho 🧶🤍
+Aqui no ateliê tudo é feito à mão, uma peça de cada vez. Por isso as vagas de Natal são limitadas.
+
+Personalizados voltam em janeiro, junto com os biscuits da Adriana ✨
+🗓️ Pedidos de Natal até 19/12 pelo link da bio
+
+#feitoamao #crochê #amigurumi #artesanato #bastidores #empreendedorismofeminino #paraiba
+```
+
+### Post 6 – Últimos dias / monte seu kit
+Foto: `posts/post-06.jpg` (original: 20261213_181550.jpg)
+```
+Por que escolher só um? 🎁
+Monte seu kit com rena, boneco de neve, urso marrom e urso polar e leve a turminha completa para a sua árvore (ou para presentear a família toda).
+
+⏰ Últimos dias: pedidos até 19/12
+🚚 Entrega até 23/12
+📍 Retirada em João Pessoa ou Timbaúba, ou envio com frete a combinar
+👉 Link na bio
+
+#amigurumi #presentedenatal #kitdenatal #enfeitedenatal #crochê #feitoamao #joaopessoa #timbauba
+```
+
+## Suposições
+- Bio e legendas não citam preço (o site mostra).
+- "Vagas limitadas" e "monte seu kit" seguem o que já está no site.
+- O urso polar é citado nas legendas, mas não tem foto espontânea; nenhum post usa a foto ilustrativa dele.
+- Formato 3:4: o Instagram aceita hoje; se cortar, ele usa o centro da foto.

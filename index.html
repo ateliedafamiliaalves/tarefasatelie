@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia da Duda · Ateliê Família Alves</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1d4d39">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@400;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#fbf5ea;--creme2:#f4ead8;--pinho:#1d4d39;--verm:#c8302f;--ouro:#e3b04b;--tinta:#2b2420;--suave:#6b5d52;--linha:#e3d5bf;--ok:#2c6b50}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--pinho);font-weight:800;word-break:break-word}
+.topo{background:var(--pinho);color:#f6efe2;padding:26px 18px 22px;text-align:center}
+.topo .mao{font-family:Caveat,cursive;font-size:26px;color:var(--ouro)}
+.topo h1{font-size:30px;margin:4px 0 8px}
+.topo p{margin:0 auto;max-width:460px;opacity:.92}
+.barra-geral{position:sticky;top:0;z-index:5;background:var(--creme);border-bottom:2px dashed var(--linha);padding:10px 16px}
+.barra-geral .linha{max-width:620px;margin:auto;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
+.trilho{flex:1;height:12px;background:var(--creme2);border-radius:99px;overflow:hidden}
+.trilho i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verm),var(--ouro));border-radius:99px;transition:width .4s}
+main{max-width:620px;margin:auto;padding:14px 14px 60px}
+.legenda{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin:6px 0 14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.03em;vertical-align:middle;white-space:nowrap}
+.t-duda{background:#f8e2d4;color:#7a2a1f}
+.t-fer{background:#dcebe2;color:var(--pinho)}
+.t-sup{background:#fff1cf;color:#7a5a12}
+nav.indice{background:#fffdf8;border-radius:18px;padding:12px 16px;border:2px solid var(--linha);margin-bottom:16px}
+nav.indice ol{margin:6px 0 0;padding-left:22px}
+nav.indice li{margin:3px 0}
+details.etapa{background:#fffdf8;border-radius:22px;margin:14px 0;box-shadow:0 2px 0 var(--linha);border-left:7px solid var(--ouro);overflow:hidden}
+details.etapa.feita{border-left-color:var(--ok)}
+details.etapa>summary{list-style:none;cursor:pointer;padding:16px 16px 14px;display:flex;gap:12px;align-items:center}
+details.etapa>summary::-webkit-details-marker{display:none}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--pinho);color:#fff;display:grid;place-items:center;font:900 18px Fraunces,serif}
+details.etapa.feita .num{background:var(--ok)}
+summary h2{font-size:20px}
+summary small{display:block;color:var(--suave);font-weight:700;font-size:13px;margin-top:2px}
+summary .seta{margin-left:auto;font-size:20px;color:var(--suave);transition:transform .2s}
+details[open]>summary .seta{transform:rotate(90deg)}
+.corpo{padding:0 16px 16px}
+.corpo>p{margin:8px 0}
+.item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px dashed var(--linha)}
+.item input{flex:none;appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2.5px solid var(--pinho);border-radius:8px;margin:1px 0 0;cursor:pointer;background:#fff;display:grid;place-items:center}
+.item input:checked{background:var(--ok);border-color:var(--ok)}
+.item input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:17px}
+.item label{cursor:pointer;flex:1}
+.item label b.tit{display:block}
+.item.feito label b.tit{text-decoration:line-through;color:var(--suave)}
+.item .det{font-size:14.5px;color:var(--suave);margin-top:3px}
+.item .det ol,.item .det ul{margin:6px 0;padding-left:20px}
+.item .det li{margin:3px 0}
+.dica{background:var(--creme2);border-radius:14px;padding:10px 12px;font-size:14.5px;margin:10px 0}
+.alerta{background:#f8e2d4;color:#5e2117;border-radius:14px;padding:10px 12px;font-size:14.5px;margin:10px 0}
+.cmd{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--linha);border-radius:14px;padding:8px 10px;margin:7px 0;font-size:14.5px}
+.cmd span{flex:1}
+.cmd button,.copiar{flex:none;background:var(--pinho);color:#fff;border:0;border-radius:99px;font:800 13px Nunito,sans-serif;padding:7px 12px;cursor:pointer}
+pre{white-space:pre-wrap;background:#fff;border:2px solid var(--linha);border-radius:14px;padding:10px 12px;font:14px/1.5 Nunito,sans-serif;margin:8px 0}
+code{background:var(--creme2);padding:1px 6px;border-radius:6px;font-size:13.5px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+td,th{border-bottom:1px dashed var(--linha);padding:6px 4px;text-align:left;vertical-align:top}
+.final{text-align:center;margin-top:26px;color:var(--suave)}
+.final .mao{font-family:Caveat,cursive;font-size:28px;color:var(--verm)}
+.zerar{background:transparent;border:2px solid var(--linha);color:var(--suave);border-radius:99px;padding:6px 14px;font:700 13px Nunito,sans-serif;cursor:pointer;margin-top:10px}
+@media print{.barra-geral,.zerar,.copiar,.cmd button{display:none}details.etapa{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="mao">para a Duda, com carinho 🧶</div>
+  <h1>Seu passo a passo de Natal</h1>
+  <p>Tudo o que você precisa fazer para vender seus bichinhos até o Natal, em etapas curtinhas. Marque cada caixinha quando terminar: o celular guarda o que você já fez.</p>
+</header>
+
+<div class="barra-geral"><div class="linha"><span id="pct-txt">0%</span><div class="trilho"><i id="pct-bar"></i></div><span id="cont-txt">0/0</span></div></div>
+
+<main>
+
+<div class="legenda">
+  <span class="tag t-duda">só você</span> você mesma faz
+  <span class="tag t-fer">com a Fernanda</span> ela ajuda ou faz
+  <span class="tag t-sup">confirmar</span> ainda é sugestão
+</div>
+
+<nav class="indice">
+  <b>As etapas</b>
+  <ol>
+    <li><a href="#e1">Hoje: urso polar e foto</a></li>
+    <li><a href="#e2">Arrumar o Instagram</a></li>
+    <li><a href="#e3">Combinar preços e detalhes</a></li>
+    <li><a href="#e4">Site e página de pedidos</a></li>
+    <li><a href="#e5">Instalar o Claude e a sua assistente</a></li>
+    <li><a href="#e6">Como usar o Claude no dia a dia</a></li>
+    <li><a href="#e7">Rotina de vendas até 19/12</a></li>
+    <li><a href="#e8">Checagem final</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1 ============ -->
+<details class="etapa" id="e1" open>
+<summary><span class="num">1</span><div><h2>Hoje: o urso polar</h2><small>É a única peça que ainda não tem foto de verdade</small></div><span class="seta">›</span></summary>
+<div class="corpo">
+  <p>No site, o urso polar está com uma <b>imagem ilustrativa</b> e um aviso embaixo. Quando você mandar a foto dele, a Fernanda troca e tira o aviso. Isso deixa o site mais confiável. 🤍</p>
+
+  <div class="item"><input type="checkbox" id="c1a"><label for="c1a"><b class="tit">Fazer o urso polar <span class="tag t-duda">só você</span></b>
+    <div class="det">Do mesmo tamanho dos outros (cerca de 11 cm) e com o mesmo acabamento, para combinar na foto da turminha.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c1b"><label for="c1b"><b class="tit">Tirar uma foto bonita dele <span class="tag t-duda">só você</span></b>
+    <div class="det"><ul>
+      <li><b>Luz natural</b>: perto de uma janela, de dia, sem flash.</li>
+      <li><b>Celular em pé</b> (foto vertical).</li>
+      <li>Câmera normal, na <b>resolução mais alta</b>, sem filtro e sem modo retrato exagerado.</li>
+      <li>Fundo simples, parecido com o das outras fotos (pinheiro ou tecido claro).</li>
+      <li>Tire várias: de frente, de ladinho e uma com a turma toda.</li>
+    </ul></div></label></div>
+
+  <div class="item"><input type="checkbox" id="c1c"><label for="c1c"><b class="tit">Mandar as fotos para a Fernanda <span class="tag t-fer">com a Fernanda</span></b>
+    <div class="det">Pelo WhatsApp como <b>documento</b> (assim não perde qualidade) ou pelo Google Drive. Ela coloca no site e tira o aviso de "imagem ilustrativa".</div></label></div>
+</div>
+</details>
+
+<!-- ============ 2 ============ -->
+<details class="etapa" id="e2">
+<summary><span class="num">2</span><div><h2>Arrumar o Instagram</h2><small>@ateliefamiliaalves · uns 20 minutinhos</small></div><span class="seta">›</span></summary>
+<div class="corpo">
+  <p>A Fernanda já deixou tudo pronto: logo, bio, fotos e legendas. Os arquivos estão aqui no guia: toque para abrir e segure o dedo na imagem para <b>salvar no celular</b>.</p>
+  <div class="dica">📥 <a href="instagram/logo-provisorio.png" target="_blank">Logo provisório</a> · <a href="instagram/posts/post-01.jpg" target="_blank">Post 1</a> · <a href="instagram/posts/post-02.jpg" target="_blank">2</a> · <a href="instagram/posts/post-03.jpg" target="_blank">3</a> · <a href="instagram/posts/post-04.jpg" target="_blank">4</a> · <a href="instagram/posts/post-05.jpg" target="_blank">5</a> · <a href="instagram/posts/post-06.jpg" target="_blank">6</a> · <a href="instagram/legendas.txt" target="_blank">Legendas</a></div>
+
+  <div class="item"><input type="checkbox" id="c2a"><label for="c2a"><b class="tit">Trocar a foto do perfil <span class="tag t-duda">só você</span></b>
+    <div class="det">Perfil → <b>Editar perfil</b> → <b>Editar foto</b> → escolha o <a href="instagram/logo-provisorio.png" target="_blank">logo provisório</a> que você salvou. Quando você criar o seu logo definitivo, é só trocar de novo.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c2b"><label for="c2b"><b class="tit">Trocar a bio <span class="tag t-duda">só você</span></b>
+    <div class="det">Editar perfil → <b>Bio</b> → apague a antiga e cole esta:
+    <pre id="bio">🧶 Amigurumis feitos à mão pela Duda
+🎄 Coleção de Natal: pedidos até 19/12
+📍 João Pessoa e Timbaúba
+👇 Faça seu pedido pelo link</pre>
+    <button class="copiar" data-alvo="bio">Copiar bio</button>
+    <div style="margin-top:6px">Tem mais duas opções de bio no arquivo de <a href="instagram/legendas.txt" target="_blank">legendas</a>, se preferir.</div></div></label></div>
+
+  <div class="item"><input type="checkbox" id="c2c"><label for="c2c"><b class="tit">Trocar o link (sai o Linktree, entra o site) <span class="tag t-duda">só você</span></b>
+    <div class="det">Editar perfil → <b>Links</b> → apague o <code>linktr.ee/loopiecroche</code> → <b>Adicionar link externo</b> → cole:
+    <div class="cmd"><span id="link-site">https://ateliedafamiliaalves.github.io/ofertadenatal/</span><button data-alvo="link-site">Copiar</button></div>
+    Título do link: <i>Faça seu pedido de Natal</i>.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c2d"><label for="c2d"><b class="tit">Nome e categoria <span class="tag t-duda">só você</span></b>
+    <div class="det">Nome: <b>Ateliê Família Alves</b>. Se a conta for profissional, troque a categoria "Artista" por uma de artesanato ou loja, se aparecer na lista.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c2e"><label for="c2e"><b class="tit">Publicar os 6 posts, nesta ordem <span class="tag t-duda">só você</span></b>
+    <div class="det">Salve as fotos pelos links lá em cima e copie cada legenda do arquivo de <a href="instagram/legendas.txt" target="_blank">legendas</a> (cada post tem a sua).
+    <ol>
+      <li>Post 1 · a turminha toda (abertura)</li>
+      <li>Post 2 · a rena</li>
+      <li>Post 3 · o boneco de neve</li>
+      <li>Post 4 · o urso marrom</li>
+      <li>Post 5 · mãos trabalhando (bastidores)</li>
+      <li>Post 6 · monte seu kit (últimos dias)</li>
+    </ol>
+    <span class="tag t-sup">sugestão</span> Dá para postar 2 ou 3 hoje e o resto um por dia até o dia 18. Assim o perfil fica vivo a semana toda.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c2f"><label for="c2f"><b class="tit">Post do urso polar <span class="tag t-duda">só você</span></b>
+    <div class="det">Quando a foto de verdade dele ficar pronta, faça um post só dele. Peça a legenda ao Claude: <i>"Escreve uma legenda no mesmo estilo das outras para o urso polar"</i>.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c2g"><label for="c2g"><b class="tit">Stories todos os dias <span class="tag t-duda">só você</span></b>
+    <div class="det">Bastidores, uma peça ficando pronta, uma caixinha sendo embalada. Coloque o <b>adesivo de link</b> com o endereço do site. Repostar nos stories o perfil da sua mãe também ajuda. <span class="tag t-sup">sugestão</span></div></label></div>
+
+  <div class="item"><input type="checkbox" id="c2h"><label for="c2h"><b class="tit">Logo definitivo (sem pressa) <span class="tag t-duda">só você</span></b>
+    <div class="det">Quando você desenhar o seu, troque a foto do perfil e avise a Fernanda para colocar no site também.</div></label></div>
+</div>
+</details>
+
+<!-- ============ 3 ============ -->
+<details class="etapa" id="e3">
+<summary><span class="num">3</span><div><h2>Combinar preços e detalhes</h2><small>Decisões que só você pode tomar</small></div><span class="seta">›</span></summary>
+<div class="corpo">
+  <p>Alguns números do site foram só <b>sugestões</b> da Fernanda. Confirme ou mude, e avise a ela para ajustar o site.</p>
+
+  <div class="item"><input type="checkbox" id="c3a"><label for="c3a"><b class="tit">Preços e kits <span class="tag t-sup">confirmar</span></b>
+    <div class="det">Hoje o site mostra:
+    <table><tr><th>Peças</th><th>Preço</th><th>Sai por peça</th></tr>
+      <tr><td>1</td><td>R$ 49</td><td>R$ 49</td></tr>
+      <tr><td>2</td><td>R$ 89</td><td>R$ 44,50</td></tr>
+      <tr><td>3</td><td>R$ 125</td><td>R$ 41,67</td></tr>
+      <tr><td>4 (a turma toda)</td><td>R$ 159</td><td>R$ 39,75</td></tr></table>
+    Pense no seu custo de material e no tempo de cada peça. Se quiser ajuda: <i>"Claude, quanto tempo e material gasto por peça é X, esse preço está bom?"</i></div></label></div>
+
+  <div class="item"><input type="checkbox" id="c3b"><label for="c3b"><b class="tit">Chave Pix <span class="tag t-duda">só você</span></b>
+    <div class="det">Escolha qual chave vai passar para as clientes (de preferência um e-mail ou chave aleatória, em vez do CPF). Deixe anotada para colar rápido. <span class="tag t-sup">sugestão</span></div></label></div>
+
+  <div class="item"><input type="checkbox" id="c3c"><label for="c3c"><b class="tit">Formas de pagamento <span class="tag t-sup">confirmar</span></b>
+    <div class="det">O site diz "pagamento integral, combinado pelo WhatsApp". Decida o que aceita: só Pix? Cartão também (maquininha ou link de pagamento)?</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c3d"><label for="c3d"><b class="tit">Último dia para envio pelos Correios <span class="tag t-sup">confirmar</span></b>
+    <div class="det">No site está <b>16/12</b> como último dia para envio (depois disso, só retirada). Isso foi uma suposição: confirme se dá tempo de chegar até o Natal.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c3e"><label for="c3e"><b class="tit">Onde é a retirada <span class="tag t-duda">só você</span></b>
+    <div class="det">Defina o endereço ou ponto de encontro em <b>João Pessoa</b> e em <b>Timbaúba</b>, e os dias e horários. Não precisa ir para o site: você passa no WhatsApp só para quem comprou.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c3f"><label for="c3f"><b class="tit">Como vai calcular o frete <span class="tag t-duda">só você</span></b>
+    <div class="det">O site diz "frete a combinar". Decida se vai usar Correios, Uber Flash, motoboy ou entrega sua, para responder rápido quando perguntarem.</div></label></div>
+</div>
+</details>
+
+<!-- ============ 4 ============ -->
+<details class="etapa" id="e4">
+<summary><span class="num">4</span><div><h2>Site e página de pedidos</h2><small>Uma vez só · melhor fazer no computador</small></div><span class="seta">›</span></summary>
+<div class="corpo">
+  <p>O site fica no <b>GitHub</b> (conta <code>ateliedafamiliaalves</code>, pasta <code>ofertadenatal</code>). Quando a cliente monta o pedido, ele é guardado no <b>Firebase</b> (um caderninho online do Google) e aparece na sua página de pedidos. Essa parte é mais técnica: faça junto com a Fernanda.</p>
+
+  <div class="item"><input type="checkbox" id="c4a"><label for="c4a"><b class="tit">Ligar o site no GitHub Pages <span class="tag t-fer">com a Fernanda</span></b>
+    <div class="det"><ol>
+      <li>Entre em <a href="https://github.com/ateliedafamiliaalves/ofertadenatal" target="_blank">github.com/ateliedafamiliaalves/ofertadenatal</a>.</li>
+      <li><b>Settings</b> → <b>Pages</b> (no menu da esquerda).</li>
+      <li>Em <i>Source</i>: <b>Deploy from a branch</b>. Branch: <b>main</b>, pasta <b>/ (root)</b> → <b>Save</b>.</li>
+      <li>Espere uns 2 minutos e abra o <a href="https://ateliedafamiliaalves.github.io/ofertadenatal/" target="_blank">link do site</a>.</li>
+    </ol>Se já abrir o site, essa etapa já está feita. ✓</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c4b"><label for="c4b"><b class="tit">Criar o projeto no Firebase <span class="tag t-fer">com a Fernanda</span></b>
+    <div class="det"><ol>
+      <li>Abra <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a> com o seu Gmail.</li>
+      <li><b>Criar projeto</b> → nome <i>atelie-familia-alves</i> → pode desligar o Google Analytics → criar.</li>
+    </ol></div></label></div>
+
+  <div class="item"><input type="checkbox" id="c4c"><label for="c4c"><b class="tit">Criar o seu login <span class="tag t-fer">com a Fernanda</span></b>
+    <div class="det"><ol>
+      <li>No menu: <b>Authentication</b> → <b>Começar</b>.</li>
+      <li>Aba <b>Método de login</b> → <b>E-mail/senha</b> → ativar → salvar.</li>
+      <li>Aba <b>Usuários</b> → <b>Adicionar usuário</b> → seu e-mail e uma senha que você vai lembrar.</li>
+    </ol>É com esse e-mail e senha que você vai entrar na página de pedidos.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c4d"><label for="c4d"><b class="tit">Criar o banco de pedidos (Firestore) <span class="tag t-fer">com a Fernanda</span></b>
+    <div class="det"><ol>
+      <li>No menu: <b>Firestore Database</b> → <b>Criar banco de dados</b>.</li>
+      <li>Se perguntar a edição, deixe a <b>Standard</b>.</li>
+      <li>Local: <b>southamerica-east1 (São Paulo)</b>. Modo: <b>produção</b> → criar.</li>
+      <li>Aba <b>Regras</b> → apague tudo e cole o conteúdo do arquivo <code>firestore.rules</code> (está no GitHub).</li>
+      <li>Troque <code>EMAIL_DA_DUDA@gmail.com</code> pelo <b>mesmo e-mail</b> do login → <b>Publicar</b>.</li>
+    </ol></div></label></div>
+
+  <div class="item"><input type="checkbox" id="c4e"><label for="c4e"><b class="tit">Ligar o site ao Firebase <span class="tag t-fer">com a Fernanda</span></b>
+    <div class="det"><ol>
+      <li>No Firebase: engrenagem ⚙️ → <b>Configurações do projeto</b> → em <i>Seus apps</i>, toque no ícone <b>&lt;/&gt;</b> (Web) → apelido <i>site</i> → registrar (sem Hosting).</li>
+      <li>Vai aparecer um bloco <code>firebaseConfig</code> com apiKey, authDomain, projectId etc.</li>
+      <li>No GitHub, abra o arquivo <code>firebase-config.js</code> → lápis ✏️ → preencha cada campo com os valores do Firebase → <b>Commit changes</b>.</li>
+    </ol>Esses dados podem ficar no site sem problema: quem protege os pedidos são as regras e o seu login.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c4f"><label for="c4f"><b class="tit">Fazer um pedido de teste <span class="tag t-fer">com a Fernanda</span></b>
+    <div class="det">No site, monte um pedido com nome "TESTE" e vá até o fim. Depois veja se ele apareceu na página de pedidos e marque <b>Cancelado</b>.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c4g"><label for="c4g"><b class="tit">Salvar a página de pedidos no celular <span class="tag t-duda">só você</span></b>
+    <div class="det">Abra <a href="https://ateliedafamiliaalves.github.io/ofertadenatal/pedidos.html" target="_blank">ateliedafamiliaalves.github.io/ofertadenatal/pedidos.html</a>, entre com seu e-mail e senha e use <b>Adicionar à tela inicial</b> no menu do navegador. Vira um "aplicativo" no seu celular.</div></label></div>
+
+  <div class="dica"><b>Como a página de pedidos funciona</b><br>
+  Cada pedido aparece num cartão com nome, WhatsApp, peças, entrega e endereço. Embaixo tem 4 botões:
+  <ul style="margin:6px 0;padding-left:20px">
+    <li><b>Aguardando</b>: chegou, ainda não pagou.</li>
+    <li><b>Pago</b>: toque quando o Pix cair. ✨</li>
+    <li><b>Entregue</b>: quando a cliente recebeu.</li>
+    <li><b>Cancelado</b>: desistiu ou era teste.</li>
+  </ul>
+  <b>A barrinha de vagas</b> do site anda sozinha: diminui 2 vagas por dia (o seu ritmo de produção) e também desconta as peças que você marcar como <b>Pago</b>. Você não precisa mexer em mais nada.</div>
+
+  <div class="alerta"><b>Atenção:</b> só aparece na página o pedido que a cliente fez <b>pelo site</b>. Se alguém comprar direto no WhatsApp, peça com carinho para montar pelo site (leva 1 minuto) ou anote no Claude. Se forem muitos pedidos fora do site, avise a Fernanda para ajustar a barrinha.</div>
+</div>
+</details>
+
+<!-- ============ 5 ============ -->
+<details class="etapa" id="e5">
+<summary><span class="num">5</span><div><h2>Instalar o Claude e a sua assistente</h2><small>Uma vez só · uns 10 minutos</small></div><span class="seta">›</span></summary>
+<div class="corpo">
+  <p>O Claude vai ser a sua <b>assistente de vendas</b>: ele lê a conversa da cliente, organiza o pedido e escreve a resposta no seu jeitinho. Para ele saber tudo do ateliê, você instala uma "habilidade" (skill) chamada <b>mensagens-vendas-duda</b>.</p>
+
+  <div class="item"><input type="checkbox" id="c5a"><label for="c5a"><b class="tit">Baixar o app do Claude <span class="tag t-duda">só você</span></b>
+    <div class="det">Na Play Store ou App Store, procure <b>Claude</b> (da Anthropic). Entre com o seu Gmail. O plano gratuito serve para começar.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c5b"><label for="c5b"><b class="tit">Ligar "Criar e editar arquivos" <span class="tag t-duda">só você</span></b>
+    <div class="det">Abra <a href="https://claude.ai" target="_blank">claude.ai</a> no navegador → <b>Configurações</b> → <b>Recursos</b> (Capabilities) → ligue <b>Execução de código e criação de arquivos</b> (às vezes aparece como <i>Criar e editar arquivos</i>). Sem isso, a skill não funciona.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c5c"><label for="c5c"><b class="tit">Instalar a skill <span class="tag t-duda">só você</span></b>
+    <div class="det">Baixe aqui o arquivo da skill: <a href="skill/mensagens-vendas-duda.zip">📦 mensagens-vendas-duda.zip</a>. <b>Não precisa abrir o zip.</b>
+    <ol>
+      <li>Salve o arquivo no celular (ou faça isso no computador, que é mais fácil).</li>
+      <li>Em <a href="https://claude.ai" target="_blank">claude.ai</a>, no menu da esquerda, toque em <b>Personalizar</b> → <b>Skills</b> (ou <b>Plugins</b>, dependendo da versão).</li>
+      <li>Toque em <b>+</b> ou <b>Adicionar</b> → <b>Enviar uma skill</b> (Upload) → escolha o zip.</li>
+      <li>Confira se a <b>mensagens-vendas-duda</b> ficou <b>ligada</b>.</li>
+    </ol>
+    Os nomes dos menus mudam de vez em quando. Se não achar, chame a Fernanda.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c5d"><label for="c5d"><b class="tit">Testar <span class="tag t-duda">só você</span></b>
+    <div class="det">Abra uma conversa nova no app e escreva:
+    <div class="cmd"><span id="teste">Use a skill mensagens-vendas-duda. Uma cliente perguntou: "oi, quanto custa a rena?"</span><button data-alvo="teste">Copiar</button></div>
+    Se ele responder com uma mensagem carinhosa sobre a rena, prazo e próximo passo, está funcionando. 🎉</div></label></div>
+
+  <div class="dica"><b>Plano B</b> (se a instalação da skill não der certo): crie no Claude um <b>Projeto</b> chamado "Vendas do Ateliê", abra as <b>Instruções do projeto</b> e cole o texto do arquivo <a href="skill/mensagens-vendas-duda/SKILL.md" target="_blank">SKILL.md</a>. Converse sempre dentro desse projeto.</div>
+</div>
+</details>
+
+<!-- ============ 6 ============ -->
+<details class="etapa" id="e6">
+<summary><span class="num">6</span><div><h2>Como usar o Claude no dia a dia</h2><small>É aqui que ele te poupa tempo</small></div><span class="seta">›</span></summary>
+<div class="corpo">
+  <p><b>A ideia é simples:</b> chegou mensagem de cliente, você manda para o Claude e recebe de volta o pedido organizado e a resposta pronta para copiar. Você não precisa digitar nada do pedido à mão. 💛</p>
+
+  <div class="dica"><b>Dica de ouro:</b> use <b>uma conversa só</b> para os pedidos de Natal (por exemplo, "Pedidos de Natal"). Assim o Claude lembra de todos os pedidos e atualiza o mesmo painel.</div>
+
+  <div class="item"><input type="checkbox" id="c6a"><label for="c6a"><b class="tit">1. Mande a conversa da cliente</b>
+    <div class="det">Tire um <b>print</b> da conversa no WhatsApp ou Instagram (ou copie o texto) e mande no Claude. Pode mandar vários prints de uma vez.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c6b"><label for="c6b"><b class="tit">2. Receba o painel dos pedidos</b>
+    <div class="det">O Claude monta um painel visual com um cartão por pedido:
+    <ul><li>cliente e telefone</li><li>itens e total</li><li>retirada ou entrega, e o endereço</li><li>prazo combinado</li><li>se já pagou</li><li><b>o que ainda falta perguntar</b></li></ul>
+    No topo: quantos pedidos, quantas peças das 20 vagas, o que falta confirmar.</div></label></div>
+
+  <div class="item"><input type="checkbox" id="c6c"><label for="c6c"><b class="tit">3. Copie a resposta pronta</b>
+    <div class="det">Logo abaixo vem a mensagem para a cliente. Segure o dedo no texto → <b>copiar</b> → cole no WhatsApp. Se quiser mudar algo, é só pedir: <i>"mais curtinha"</i>, <i>"mais animada"</i>.</div></label></div>
+
+  <p style="margin-top:14px"><b>Frases curtas que você pode mandar</b> (toque em Copiar):</p>
+  <div class="cmd"><span id="k1">Me ajuda a responder essa cliente</span><button data-alvo="k1">Copiar</button></div>
+  <div class="cmd"><span id="k2">Organiza esse pedido</span><button data-alvo="k2">Copiar</button></div>
+  <div class="cmd"><span id="k3">Ela disse que está caro, o que eu respondo?</span><button data-alvo="k3">Copiar</button></div>
+  <div class="cmd"><span id="k4">Ela quer personalizado, como eu digo que só em janeiro?</span><button data-alvo="k4">Copiar</button></div>
+  <div class="cmd"><span id="k5">Escreve a mensagem pedindo o Pix</span><button data-alvo="k5">Copiar</button></div>
+  <div class="cmd"><span id="k6">Ela pagou, marca como pago e me dá a mensagem de agradecimento</span><button data-alvo="k6">Copiar</button></div>
+  <div class="cmd"><span id="k7">Avisa que o pedido ficou pronto e combina a retirada</span><button data-alvo="k7">Copiar</button></div>
+  <div class="cmd"><span id="k8">Mostra o painel de todos os pedidos</span><button data-alvo="k8">Copiar</button></div>
+  <div class="cmd"><span id="k9">O que eu tenho que produzir hoje?</span><button data-alvo="k9">Copiar</button></div>
+  <div class="cmd"><span id="k10">Quem ainda não pagou? Escreve um lembrete gentil</span><button data-alvo="k10">Copiar</button></div>
+  <div class="cmd"><span id="k11">Escreve um story de "últimas vagas"</span><button data-alvo="k11">Copiar</button></div>
+
+  <div class="dica"><b>Fala também por áudio!</b> No app, toque no microfone e fale normalmente: "Claude, a Maria quer duas renas para retirar em Timbaúba, me ajuda a responder".</div>
+
+  <div class="alerta"><b>Combinado importante:</b> o Claude <b>não dá desconto nem promete prazo sozinho</b>. Ele sugere, e quem decide é você. Sempre leia a mensagem antes de enviar. Se mudar algum preço ou data, avise ele: <i>"agora a rena custa X"</i>.</div>
+</div>
+</details>
+
+<!-- ============ 7 ============ -->
+<details class="etapa" id="e7">
+<summary><span class="num">7</span><div><h2>Rotina de vendas até 19/12</h2><small>Pedidos fecham sexta, 19/12, ao meio-dia</small></div><span class="seta">›</span></summary>
+<div class="corpo">
+  <table>
+    <tr><td>🗓️ Pedidos até</td><td><b>19/12 (sexta), 12h</b></td></tr>
+    <tr><td>🎁 Entregas até</td><td><b>23/12</b></td></tr>
+    <tr><td>🧶 Produção</td><td>cerca de <b>2 peças por dia</b>, 20 vagas</td></tr>
+    <tr><td>📍 Retirada</td><td>João Pessoa e Timbaúba</td></tr>
+    <tr><td>🚚 Envio</td><td>frete a combinar</td></tr>
+    <tr><td>💳 Pagamento</td><td>integral, antes de produzir</td></tr>
+    <tr><td>✋ Não tem em dezembro</td><td>personalizados e biscuits da Adriana (voltam em <b>janeiro</b>)</td></tr>
+  </table>
+
+  <p><b>Todo dia</b> (marque de novo amanhã, se quiser):</p>
+  <div class="item"><input type="checkbox" id="c7a"><label for="c7a"><b class="tit">Responder rápido</b>
+    <div class="det">Olhe WhatsApp e Instagram de manhã, no almoço e à noite. Quem responde rápido vende mais. O Claude escreve, você só confere e envia.</div></label></div>
+  <div class="item"><input type="checkbox" id="c7b"><label for="c7b"><b class="tit">Confirmar pagamento</b>
+    <div class="det">Só comece a peça depois que o Pix (ou o que vocês combinarem) <b>cair na conta</b>. Confira no app do banco, não só pelo comprovante. Aí marque <b>Pago</b> na página de pedidos.</div></label></div>
+  <div class="item"><input type="checkbox" id="c7c"><label for="c7c"><b class="tit">Produzir 2 peças</b>
+    <div class="det">Siga a ordem de pagamento: quem pagou primeiro, recebe primeiro.</div></label></div>
+  <div class="item"><input type="checkbox" id="c7d"><label for="c7d"><b class="tit">Avisar quem está pronto</b>
+    <div class="det">Peça ao Claude a mensagem de "seu pedido ficou pronto" e combine retirada ou envio. Depois marque <b>Entregue</b>.</div></label></div>
+  <div class="item"><input type="checkbox" id="c7e"><label for="c7e"><b class="tit">Um post ou story</b>
+    <div class="det">Mostrar o trabalho acontecendo lembra as pessoas de comprar.</div></label></div>
+
+  <div class="dica"><b>Se as 20 vagas acabarem antes:</b> o site fecha sozinho. Agradeça, e anote o contato de quem ficou de fora para avisar em janeiro. 🤍</div>
+</div>
+</details>
+
+<!-- ============ 8 ============ -->
+<details class="etapa" id="e8">
+<summary><span class="num">8</span><div><h2>Checagem final</h2><small>Coisinhas que é fácil esquecer</small></div><span class="seta">›</span></summary>
+<div class="corpo">
+  <div class="item"><input type="checkbox" id="c8a"><label for="c8a"><b class="tit">Material para 20 peças <span class="tag t-duda">só você</span></b>
+    <div class="det">Confira se tem fio, enchimento, olhinhos e o que mais usar para as 20 peças. Se faltar, compre já, porque perto do Natal as lojas lotam.</div></label></div>
+  <div class="item"><input type="checkbox" id="c8b"><label for="c8b"><b class="tit">Embalagem <span class="tag t-duda">só você</span> <span class="tag t-sup">sugestão</span></b>
+    <div class="det">Saquinho ou caixinha, um cartãozinho escrito à mão com o @ do ateliê. Para envio, algo que proteja a peça.</div></label></div>
+  <div class="item"><input type="checkbox" id="c8c"><label for="c8c"><b class="tit">WhatsApp pronto para vender <span class="tag t-duda">só você</span></b>
+    <div class="det">O site manda os pedidos para o <b>(81) 99262-7544</b>. Confira se é o número que você vai acompanhar. Coloque o link do site no recado/descrição e, se usar WhatsApp Business, uma mensagem de saudação. <span class="tag t-sup">sugestão</span></div></label></div>
+  <div class="item"><input type="checkbox" id="c8d"><label for="c8d"><b class="tit">Contar para a família e amigos <span class="tag t-duda">só você</span></b>
+    <div class="det">Mande o link do site no status do WhatsApp e nos grupos. As primeiras vendas quase sempre vêm de quem já te conhece.</div></label></div>
+  <div class="item"><input type="checkbox" id="c8e"><label for="c8e"><b class="tit">Combinar com a sua mãe <span class="tag t-duda">só você</span></b>
+    <div class="det">Pedir para a Adriana compartilhar o Instagram do ateliê no perfil dela, e combinar o que dizer a quem pedir biscuit agora (volta em janeiro).</div></label></div>
+  <div class="item"><input type="checkbox" id="c8f"><label for="c8f"><b class="tit">Senhas guardadas <span class="tag t-duda">só você</span></b>
+    <div class="det">Anote num lugar seguro: Instagram, GitHub, Firebase (login da página de pedidos) e Claude.</div></label></div>
+  <div class="item"><input type="checkbox" id="c8g"><label for="c8g"><b class="tit">Responder à Fernanda o que ficou de confirmar <span class="tag t-fer">com a Fernanda</span></b>
+    <div class="det">Preços, último dia de envio, formas de pagamento e as fotos do urso polar. Ela ajusta o site com isso.</div></label></div>
+  <div class="item"><input type="checkbox" id="c8h"><label for="c8h"><b class="tit">Pedir fotos e opinião das clientes <span class="tag t-duda">só você</span></b>
+    <div class="det">Quando entregar, peça uma foto da peça na árvore. Com autorização, repostar nos stories ajuda muito a vender em janeiro.</div></label></div>
+  <div class="item"><input type="checkbox" id="c8i"><label for="c8i"><b class="tit">Lista de espera de janeiro <span class="tag t-duda">só você</span></b>
+    <div class="det">Anote quem pediu personalizado ou biscuit. Em janeiro, você e sua mãe já começam com clientes esperando.</div></label></div>
+
+  <button class="zerar" id="zerar">Desmarcar tudo</button>
+</div>
+</details>
+
+<div class="final"><div class="mao">Você vai arrasar! 🎄</div>
+<p>Qualquer dúvida, pergunte ao Claude ou chame a Fernanda.</p></div>
+
+</main>
+
+<script>
+(function(){
+  var K='guia-duda-v1', salvo={};
+  try{salvo=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  var caixas=[].slice.call(document.querySelectorAll('.item input[type=checkbox]'));
+  function atualiza(){
+    var feitos=0;
+    caixas.forEach(function(c){c.closest('.item').classList.toggle('feito',c.checked); if(c.checked) feitos++;});
+    document.querySelectorAll('details.etapa').forEach(function(d){
+      var cs=d.querySelectorAll('.item input'), ok=[].every.call(cs,function(c){return c.checked});
+      d.classList.toggle('feita', cs.length>0 && ok);
+    });
+    var p=Math.round(feitos/caixas.length*100);
+    document.getElementById('pct-bar').style.width=p+'%';
+    document.getElementById('pct-txt').textContent=p+'%';
+    document.getElementById('cont-txt').textContent=feitos+'/'+caixas.length;
+  }
+  caixas.forEach(function(c){
+    c.checked=!!salvo[c.id];
+    c.addEventListener('change',function(){salvo[c.id]=c.checked; try{localStorage.setItem(K,JSON.stringify(salvo))}catch(e){} atualiza();});
+  });
+  document.getElementById('zerar').onclick=function(){ if(!confirm('Desmarcar todas as caixinhas?'))return; salvo={}; caixas.forEach(function(c){c.checked=false}); try{localStorage.removeItem(K)}catch(e){} atualiza(); };
+  document.querySelectorAll('[data-alvo]').forEach(function(b){
+    b.addEventListener('click',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var t=document.getElementById(b.dataset.alvo).innerText, o=b.textContent;
+      var ok=function(){b.textContent='✓ Copiado'; setTimeout(function(){b.textContent=o},1800)};
+      if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok,function(){prompt('Copie:',t)}); else prompt('Copie:',t);
+    });
+  });
+  atualiza();
+})();
+</script>
+</body>
+</html>
