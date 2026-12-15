@@ -68,6 +68,16 @@ td,th{border-bottom:1px dashed var(--linha);padding:6px 4px;text-align:left;vert
 .final{text-align:center;margin-top:26px;color:var(--suave)}
 .final .mao{font-family:Caveat,cursive;font-size:28px;color:var(--verm)}
 .zerar{background:transparent;border:2px solid var(--linha);color:var(--suave);border-radius:99px;padding:6px 14px;font:700 13px Nunito,sans-serif;cursor:pointer;margin-top:10px}
+details.etapa.divulga{border-left-color:var(--verm)}
+.divulga .num{background:var(--verm);font-size:19px}
+.link-site{display:flex;gap:8px;align-items:center;background:var(--pinho);color:#fff;border-radius:16px;padding:10px 12px;margin:10px 0}
+.link-site span{flex:1;font-weight:800;font-size:14px;word-break:break-all}
+.link-site .copiar{background:var(--ouro);color:var(--tinta)}
+.msg{margin:14px 0 6px}
+.msg-cab{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.msg-cab b{font-size:15px}
+.msg-cab small{display:block;color:var(--suave);font-weight:700;font-size:12.5px}
+.msg pre{margin-top:6px}
 @media print{.barra-geral,.zerar,.copiar,.cmd button{display:none}details.etapa{break-inside:avoid}}
 </style>
 </head>
@@ -98,6 +108,7 @@ td,th{border-bottom:1px dashed var(--linha);padding:6px 4px;text-align:left;vert
     <li><a href="#e4">Instalar o Claude e a sua assistente</a></li>
     <li><a href="#e5">Como usar o Claude no dia a dia</a></li>
     <li><a href="#e6">Rotina de vendas até 19/12</a></li>
+    <li><a href="#divulgar">📣 Mensagens para divulgar</a></li>
     <li><a href="#e7">Checagem final</a></li>
     <li><a href="#e8">Por último: urso polar e foto</a></li>
   </ol>
@@ -348,6 +359,32 @@ td,th{border-bottom:1px dashed var(--linha);padding:6px 4px;text-align:left;vert
 </div>
 </details>
 
+<!-- ============ DIVULGAR ============ -->
+<details class="etapa divulga" id="divulgar">
+<summary><span class="num">📣</span><div><h2>Mensagens para divulgar</h2><small>Prontas para copiar e mandar no WhatsApp</small></div><span class="seta">›</span></summary>
+<div class="corpo">
+  <p>É só tocar em <b>Copiar</b>, abrir o WhatsApp e colar. O link do site já está nas mensagens. Onde tiver <b>[nome]</b>, troque pelo nome da pessoa.</p>
+  <div class="link-site"><span id="m-link">https://ateliedafamiliaalves.github.io/ofertadenatal/</span><button class="copiar" data-alvo="m-link">Copiar link</button></div>
+  <div class="msg"><div class="msg-cab"><div><b>Para grupos e contatos</b><small>A mensagem principal</small></div><button class="copiar" data-alvo="m-grupos">Copiar</button></div>
+<pre id="m-grupos">Oi, pessoal! 🎄 Estamos abrindo as encomendas de Natal do Ateliê Família Alves! Amigurumis feitos à mão pela Duda, com muito amor: rena, boneco de neve, urso polar e urso marrom (cerca de 11 cm). Ótimos para enfeitar ou presentear. 🎁
+
+💰 R$ 35 a unidade, com kits especiais
+📅 Encomendas até 19/12, com vagas limitadas
+📲 Peça pelo site: https://ateliedafamiliaalves.github.io/ofertadenatal/ ou pelo WhatsApp (81) 98934-3123
+📸 Instagram: @ateliefamiliaalves
+
+Se puder compartilhar, ajuda muito a gente! 🥰</pre></div>
+  <div class="msg"><div class="msg-cab"><div><b>Para pessoas próximas</b><small>Mais pessoal, uma por uma</small></div><button class="copiar" data-alvo="m-proximas">Copiar</button></div>
+<pre id="m-proximas">Oi, [nome]! Tudo bem? Estamos lançando o nosso ateliê e abrimos as encomendas de Natal. 🎄 São amigurumis feitos pela Duda, bem fofinhos! Você pode ver tudo aqui: https://ateliedafamiliaalves.github.io/ofertadenatal/ Se alguém que você conhece estiver procurando uma lembrancinha, pode indicar? Isso nos ajudaria demais. 💛</pre></div>
+  <div class="msg"><div class="msg-cab"><div><b>Para postar no status</b><small>Curtinha</small></div><button class="copiar" data-alvo="m-status">Copiar</button></div>
+<pre id="m-status">🎄 Encomendas de Natal abertas! Amigurumis feitos à mão, R$ 35 cada. Pedidos até 19/12. Link: https://ateliedafamiliaalves.github.io/ofertadenatal/ | WhatsApp (81) 98934-3123</pre></div>
+  <div class="msg"><div class="msg-cab"><div><b>Aviso de últimas vagas</b><small>Mandar perto do dia 17 ou 18</small></div><button class="copiar" data-alvo="m-ultimas">Copiar</button></div>
+<pre id="m-ultimas">⏰ Últimas vagas para o Natal! Os pedidos vão até 19/12 e já estamos quase completando a produção. Garanta o seu: https://ateliedafamiliaalves.github.io/ofertadenatal/ 🎄</pre></div>
+
+  <div class="dica"><b>Dica:</b> mandem primeiro para quem já conhece o trabalho e peçam para repassar, porque quem recebe de alguém conhecido responde muito mais. 💛</div>
+</div>
+</details>
+
 <!-- ============ 7 ============ -->
 <details class="etapa" id="e7">
 <summary><span class="num">7</span><div><h2>Checagem final</h2><small>Coisinhas que é fácil esquecer</small></div><span class="seta">›</span></summary>
@@ -357,7 +394,7 @@ td,th{border-bottom:1px dashed var(--linha);padding:6px 4px;text-align:left;vert
   <div class="item"><input type="checkbox" id="c8b"><label for="c8b"><b class="tit">Embalagem <span class="tag t-duda">só você</span> <span class="tag t-sup">sugestão</span></b>
     <div class="det">Saquinho ou caixinha, um cartãozinho escrito à mão com o @ do ateliê. Para envio, algo que proteja a peça.</div></label></div>
   <div class="item"><input type="checkbox" id="c8c"><label for="c8c"><b class="tit">WhatsApp pronto para vender <span class="tag t-duda">só você</span></b>
-    <div class="det">O site manda os pedidos para o <b>(81) 99262-7544</b>. Confira se é o número que você vai acompanhar. Coloque o link do site no recado/descrição e, se usar WhatsApp Business, uma mensagem de saudação. <span class="tag t-sup">sugestão</span></div></label></div>
+    <div class="det">O site agora manda os pedidos e as dúvidas para o WhatsApp da <b>Adriana, (81) 98934-3123</b>. Combine com ela como vocês dividem o atendimento. Coloque o link do site no recado/descrição e, se usar WhatsApp Business, uma mensagem de saudação. <span class="tag t-sup">sugestão</span></div></label></div>
   <div class="item"><input type="checkbox" id="c8d"><label for="c8d"><b class="tit">Contar para a família e amigos <span class="tag t-duda">só você</span></b>
     <div class="det">Mande o link do site no status do WhatsApp e nos grupos. As primeiras vendas quase sempre vêm de quem já te conhece.</div></label></div>
   <div class="item"><input type="checkbox" id="c8e"><label for="c8e"><b class="tit">Combinar com a sua mãe <span class="tag t-duda">só você</span></b>
